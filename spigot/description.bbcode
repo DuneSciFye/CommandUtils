@@ -1,0 +1,76 @@
+[CENTER][IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/header.png[/IMG]
+
+[SIZE=4]Break a 3×3, add a cooldown, roll a loot table: it's all one command.[/SIZE]
+Works from command blocks, datapacks, the console, and plugins like ExecutableItems and ExecutableBlocks. No coding needed.
+
+[URL='https://sivils.gitbook.io/sivils/commandutils/commands'][IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/button-docs.png[/IMG][/URL] [URL='https://discord.gg/2uB79HyHUV'][IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/button-discord.png[/IMG][/URL] [URL='https://github.com/DuneSciFye/CommandUtils'][IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/button-source.png[/IMG][/URL]
+
+
+[IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/section-see-it-run.png[/IMG]
+
+[IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/demo-hammer.gif[/IMG] [IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/demo-vein.gif[/IMG]
+[IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/demo-replant.gif[/IMG] [IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/demo-glow.gif[/IMG]
+[IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/demo-tempblock.gif[/IMG] [IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/demo-projectile.gif[/IMG][/CENTER]
+
+[SPOILER="Copy these commands"]
+[CODE]/breakinfacing world 100 64 -30 @p 1 1
+/breakinvein world 100 32 -30
+/breakandreplant world 100 64 -30 @p 2 wheat
+/glowblocks world 100 32 -30 8 diamond_ore 10s
+/settempblock world 100 64 -30 stone 3s true
+/launchprojectile SNOWBALL 10s flame 1t[/CODE]
+[/SPOILER]
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/section-chain.png[/IMG][/CENTER]
+Build a custom tool by listing what should happen to each block. This one mines a 3×3, smelts the drops and puts them in the player's inventory:
+
+[CENTER][IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/pipeline.png[/IMG][/CENTER]
+[CODE]/selectblocksfacing %world% %block_x% %block_y% %block_z% %player% 1 1 pickaxe ; % true BLOCK:BREAK;ITEM:SMELT;ITEM:AUTO_PICKUP;ITEM:DROP[/CODE]
+Commands also nest inside each other. Here is a dash with a particle burst and a 15 second cooldown:
+[CODE]/cooldowncommand run %player% dash 15s "modifyvelocity %player% multiply 3,,silentparticle cloud %player_x% %player_y% %player_z% 0.3 0.3 0.3 0 20"[/CODE]
+And a loot table where one roll in a hundred hits the jackpot:
+[CODE]/weightedrandom run <60::give %player% coal 1><30::give %player% iron_ingot 1><9::give %player% diamond 1><1::give %player% netherite_scrap 1|broadcastmessage &6%player% struck it rich!>[/CODE]
+
+[CENTER][IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/section-inside.png[/IMG][/CENTER]
+[LIST]
+[*][B]Blocks:[/B] break, replace or remove in a radius, a wall or a vein. Temporary blocks, block prisons, waterlogging, and sand that doesn't fall.
+[*][B]Logic:[/B] if / else, while, loops, delays, cooldowns, weighted chance, and variables per player or server-wide.
+[*][B]Players:[/B] health, food, oxygen, flight and fake hearts. Stun, or disable jumping, sprinting and shields. Change or lock the held slot.
+[*][B]Items:[/B] names, lore, attributes, enchantments, trims, NBT and item cooldowns. Take items from an inventory and run commands based on how many were removed.
+[*][B]Mobs:[/B] custom drops, loot and XP multipliers, targeting, AI, leashes and villager trades.
+[*][B]Effects:[/B] potion effects that stack by ID instead of overwriting each other, plus particles, guardian beams, and harmless lightning and fireworks.
+[*][B]Projectiles:[/B] run commands in flight or on landing. Launch TNT, wither skulls and tunnelling block breakers, or change the velocity of anything.
+[*][B]Messages:[/B] chat, broadcasts, action bars and boss bars.
+[/LIST]
+[CENTER][URL='https://sivils.gitbook.io/sivils/commandutils/commands'][B]Browse every command, with examples[/B][/URL][/CENTER]
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/section-placeholders.png[/IMG][/CENTER]
+With PlaceholderAPI installed you also get three expansions: [B]stringutils[/B], [B]blockutils[/B] and [B]playerutils[/B]. They cover text, randomness, conditions, items, blocks, entities and player state.
+
+[CODE]%stringutils_randomint_1,100%
+%stringutils_weightedrandomstring_common,90,rare,9,legendary,1%
+%stringutils_inventoryinfo_mainhand,material%
+%blockutils_getrelative_world,100,64,-30,UP,1,material%
+%playerutils_nearestbiome_plains%[/CODE]
+
+[CENTER][IMG]https://raw.githubusercontent.com/DuneSciFye/CommandUtils/master/spigot/section-setup.png[/IMG][/CENTER]
+[LIST=1]
+[*]Drop [B]CommandUtils.jar[/B] into your plugins folder.
+[*]Restart the server.
+[*]Run a command. Every one can be disabled, given aliases or given its own permission in config.yml.
+[/LIST]
+[B]Requires:[/B] Paper 1.20 or newer (not plain Spigot) and Java 21. No other plugins are required.
+
+[B]Optional:[/B]
+[LIST]
+[*][URL='https://www.spigotmc.org/resources/placeholderapi.6245/']PlaceholderAPI[/URL] for placeholders
+[*][URL='https://www.spigotmc.org/resources/protocollib.1997/']ProtocolLib[/URL] for fake hearts
+[*][URL='https://www.spigotmc.org/resources/coreprotect.8631/']CoreProtect[/URL] for logged block breaks
+[*]GriefPrevention, Factions or WorldGuard for claim and region checks
+[/LIST]
+
+[CENTER]Stuck, or missing a command you need? [URL='https://discord.gg/2uB79HyHUV'][B]Ask on Discord[/B][/URL].
+
+[I]Thanks to BookedWindow for the resource icon.[/I][/CENTER]
